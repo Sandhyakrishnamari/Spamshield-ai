@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SpamShield AI</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+
+    <div class="logo">
+        🛡 SpamShield AI
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+AI-Powered Spam Detection
+</div>
+
+<h1>
+Stop spam <br>
+before <span>it reaches you</span>
+</h1>
+
+<p>
+Detect spam messages instantly using Natural Language Processing,
+TF-IDF Vectorization and Machine Learning.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#analyze" class="btn-primary">
+Analyze a Message →
+</a>
+
+<a href="/dashboard" class="btn-secondary">
+View Dashboard
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Statistics -->
+<section class="stats">
+
+<div class="stat-card">
+<h2>97%</h2>
+<p>Model Accuracy</p>
+</div>
+
+<div class="stat-card">
+<h2>5572</h2>
+<p>Messages Trained</p>
+</div>
+
+<div class="stat-card">
+<h2>TF-IDF</h2>
+<p>Feature Extraction</p>
+</div>
+
+<div class="stat-card">
+<h2>NB</h2>
+<p>Naive Bayes</p>
+</div>
+
+</section>
+
+
+<!-- Analyze Section -->
+<section class="analyze" id="analyze">
+
+<h2>Analyze a Message</h2>
+
+<textarea
+id="msg"
+placeholder="Paste your email, SMS or message here...">
+</textarea>
+
+<div class="sample-buttons">
+
+<button
+id="spam-btn"
+type="button">
+
+Spam Sample
+
+</button>
+
+<button
+id="ham-btn"
+type="button">
+
+Ham Sample
+
+</button>
+
+</div>
+
+<button
+id="detect-btn"
+type="button">
+
+🔍 Detect Spam
+
+</button>
+
+<br><br>
+
+<div
+id="loading"
+style="display:none;">
+
+Processing...
+
+</div>
+
+</section>
+
+
+<!-- Features -->
+<section class="features">
+
+<h2>Features</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>Spam Detection</h3>
+<p>Detect spam and legitimate messages instantly.</p>
+</div>
+
+<div class="feature-card">
+<h3>Confidence Score</h3>
+<p>Prediction confidence percentages.</p>
+</div>
+
+<div class="feature-card">
+<h3>Risk Analysis</h3>
+<p>Low, Medium and High Risk categorization.</p>
+</div>
+
+<div class="feature-card">
+<h3>NLP Powered</h3>
+<p>TF-IDF + Multinomial Naive Bayes.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Pipeline -->
+<section class="pipeline">
+
+<h2>Detection Pipeline</h2>
+
+<div class="pipeline-grid">
+
+<div class="pipeline-card">
+<h3>Input</h3>
+<p>User Message</p>
+</div>
+
+<div class="pipeline-card">
+<h3>Preprocessing</h3>
+<p>Text Cleaning</p>
+</div>
+
+<div class="pipeline-card">
+<h3>TF-IDF</h3>
+<p>Feature Extraction</p>
+</div>
+
+<div class="pipeline-card">
+<h3>Prediction</h3>
+<p>Spam/Ham Classification</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+<h3>
+🛡 SpamShield AI
+</h3>
+
+<p>
+Powered by TF-IDF + Multinomial Naive Bayes
+</p>
+
+<p>
+Built with Flask, Scikit-Learn & NLP
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

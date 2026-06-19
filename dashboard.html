@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpamShield AI - Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        🛡 SpamShield AI
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard" class="active">Dashboard</a>
+    </div>
+
+</nav>
+
+
+<!-- HEADER -->
+<section class="dashboard-header">
+
+    <div>
+        <div class="section-badge">
+            Analytics Dashboard
+        </div>
+
+        <h1>
+            Spam Statistics & Insights
+        </h1>
+
+        <p>
+            View message statistics, risk distribution and recent detections.
+        </p>
+    </div>
+
+    <button class="clear-btn" onclick="clearAllData()">
+        🗑 Clear Data
+    </button>
+
+</section>
+
+
+<!-- STATS -->
+<section class="dashboard-stats">
+
+    <div class="dash-card">
+        <h2 id="totalCount">0</h2>
+        <p>Total Messages</p>
+    </div>
+
+    <div class="dash-card">
+        <h2 id="spamCount">0</h2>
+        <p>Spam Messages</p>
+    </div>
+
+    <div class="dash-card">
+        <h2 id="hamCount">0</h2>
+        <p>Legitimate Messages</p>
+    </div>
+
+    <div class="dash-card">
+        <h2>97%</h2>
+        <p>Model Accuracy</p>
+    </div>
+
+</section>
+
+
+
+<!-- CHARTS -->
+<section class="charts-container">
+
+    <div class="chart-card">
+
+        <h3>Spam vs Ham</h3>
+
+        <canvas id="pieChart"></canvas>
+
+    </div>
+
+
+    <div class="chart-card">
+
+        <h3>Risk Levels</h3>
+
+        <canvas id="riskChart"></canvas>
+
+    </div>
+
+</section>
+
+
+
+<!-- RECENT ANALYSIS -->
+<section class="history-section">
+
+    <h2>
+        Recent Analyses
+    </h2>
+
+    <div id="historyContainer">
+
+    </div>
+
+</section>
+
+
+
+<!-- RISK BREAKDOWN -->
+<section class="risk-breakdown">
+
+    <div class="risk-box high">
+
+        <h2 id="highRiskCount">
+            0
+        </h2>
+
+        <p>
+            High Risk
+        </p>
+
+    </div>
+
+
+    <div class="risk-box medium">
+
+        <h2 id="mediumRiskCount">
+            0
+        </h2>
+
+        <p>
+            Medium Risk
+        </p>
+
+    </div>
+
+
+    <div class="risk-box low">
+
+        <h2 id="lowRiskCount">
+            0
+        </h2>
+
+        <p>
+            Low Risk
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<footer>
+
+    <h3>
+        SpamShield AI
+    </h3>
+
+    <p>
+        NLP-Powered Spam Detection System
+    </p>
+
+</footer>
+
+
+
+<script>
+
+let historyData =
+JSON.parse(localStorage.getItem("ss_history")) || [];
+
+
+// COUNTS
+let total = historyData.length;
+
+let spam =
+historyData.filter(
+x => x.verdict === "SPAM"
+).length;
+
+let ham = total - spam;
+
+
+document.getElementById("totalCount").innerHTML = total;
+document.getElementById("spamCount").innerHTML = spam;
+document.getElementById("hamCount").innerHTML = ham;
+
+
+// RISK COUNTS
+let high =
+historyData.filter(
+x => x.risk_level === "HIGH"
+).length;
+
+let medium =
+historyData.filter(
+x => x.risk_level === "MEDIUM"
+).length;
+
+let low =
+historyData.filter(
+x => x.risk_level === "LOW"
+).length;
+
+
+document.getElementById("highRiskCount").innerHTML = high;
+document.getElementById("mediumRiskCount").innerHTML = medium;
+document.getElementById("lowRiskCount").innerHTML = low;
+
+
+
+// PIE CHART
+new Chart(
+document.getElementById("pieChart"),
+{
+type: "doughnut",
+
+data: {
+
+labels: ["Spam","Ham"],
+
+datasets: [{
+
+data: [spam, ham],
+
+backgroundColor: [
+"#ef4444",
+"#22c55e"
+]
+
+}]
+
+},
+
+options: {
+
+responsive: true
+
+}
+
+}
+
+);
+
+
+// BAR CHART
+new Chart(
+document.getElementById("riskChart"),
+{
+
+type: "bar",
+
+data: {
+
+labels: [
+"High",
+"Medium",
+"Low"
+],
+
+datasets: [{
+
+data: [
+high,
+medium,
+low
+],
+
+backgroundColor: [
+
+"#ef4444",
+"#f59e0b",
+"#22c55e"
+
+]
+
+}]
+
+}
+
+}
+
+);
+
+
+
+
+// HISTORY
+let historyHTML = "";
+
+historyData.reverse().forEach(item => {
+
+historyHTML += `
+
+<div class="history-card">
+
+<div class="history-message">
+
+${item.message}
+
+</div>
+
+<div class="history-info">
+
+<span class="${item.verdict.toLowerCase()}">
+
+${item.verdict}
+
+</span>
+
+<span>
+
+${item.confidence}%
+
+</span>
+
+<span>
+
+${item.risk_level}
+
+</span>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+
+if(historyHTML==="")
+{
+
+historyHTML=`
+
+<div class="empty-history">
+
+No messages analyzed yet.
+
+</div>
+
+`;
+
+}
+
+document.getElementById(
+"historyContainer"
+).innerHTML = historyHTML;
+
+
+
+// CLEAR
+function clearAllData()
+{
+
+if(confirm(
+"Delete all dashboard history?"
+))
+{
+
+localStorage.removeItem(
+"ss_history"
+);
+
+localStorage.removeItem(
+"ss_latest"
+);
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

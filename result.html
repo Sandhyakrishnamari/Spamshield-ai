@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SpamShield AI - Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        🛡 SpamShield AI
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+</nav>
+
+
+
+<!-- RESULT SECTION -->
+<section class="result-section">
+
+<div class="section-badge">
+
+Analysis Result
+
+</div>
+
+<h1>
+
+Spam Detection Report
+
+</h1>
+
+
+<!-- RESULT CARD -->
+<div class="result-card">
+
+
+    <div id="verdictBox">
+
+    </div>
+
+
+    <div class="confidence-box">
+
+        <h3>Confidence Score</h3>
+
+        <div id="confidenceValue">
+
+        </div>
+
+    </div>
+
+
+    <div class="risk-box-result">
+
+        <h3>Risk Level</h3>
+
+        <div id="riskValue">
+
+        </div>
+
+    </div>
+
+
+
+    <div class="message-preview">
+
+        <h3>Original Message</h3>
+
+        <p id="messageText">
+
+        </p>
+
+    </div>
+
+
+    <div class="explanation-box">
+
+        <h3>Explanation</h3>
+
+        <p id="explanationText">
+
+        </p>
+
+    </div>
+
+
+    <div class="keyword-box">
+
+        <h3>Spam Keywords</h3>
+
+        <div id="keywordContainer">
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<div class="result-buttons">
+
+<a href="/" class="btn-primary">
+
+Analyze Another Message
+
+</a>
+
+
+<a href="/dashboard"
+class="btn-secondary">
+
+View Dashboard
+
+</a>
+
+
+<button onclick="copyResult()"
+class="btn-secondary">
+
+Copy Result
+
+</button>
+
+</div>
+
+</section>
+
+
+<footer>
+
+<h3>
+
+SpamShield AI
+
+</h3>
+
+<p>
+
+Powered by TF-IDF + Multinomial Naive Bayes
+
+</p>
+
+</footer>
+
+
+
+
+<script>
+
+let latest =
+JSON.parse(
+localStorage.getItem("ss_latest")
+);
+
+
+if(latest)
+{
+
+let verdictColor =
+latest.verdict==="SPAM"
+? "#ef4444"
+: "#22c55e";
+
+
+document.getElementById(
+"verdictBox"
+).innerHTML = `
+
+<div class="verdict-card">
+
+<h2 style="color:${verdictColor}">
+
+${latest.verdict}
+
+</h2>
+
+</div>
+
+`;
+
+
+
+document.getElementById(
+"confidenceValue"
+).innerHTML =
+latest.confidence + "%";
+
+
+
+document.getElementById(
+"riskValue"
+).innerHTML =
+latest.risk_level;
+
+
+
+document.getElementById(
+"messageText"
+).innerHTML =
+latest.message;
+
+
+
+document.getElementById(
+"explanationText"
+).innerHTML =
+latest.explanation;
+
+
+
+let keywordHTML = "";
+
+if(latest.spam_keywords)
+{
+
+latest.spam_keywords.forEach(
+word =>
+{
+
+keywordHTML += `
+
+<span class="keyword-chip">
+
+${word}
+
+</span>
+
+`;
+
+});
+
+}
+
+
+document.getElementById(
+"keywordContainer"
+).innerHTML =
+keywordHTML;
+
+}
+
+else
+{
+
+document.querySelector(
+".result-card"
+).innerHTML = `
+
+<div class="empty-history">
+
+No result found.
+
+Please analyze a message first.
+
+</div>
+
+`;
+
+}
+
+
+
+function copyResult()
+{
+
+if(!latest)
+return;
+
+
+let text =
+
+`SpamShield AI Result
+
+Verdict : ${latest.verdict}
+
+Confidence : ${latest.confidence}%
+
+Risk Level : ${latest.risk_level}
+
+Message :
+
+${latest.message}
+
+Explanation :
+
+${latest.explanation}`;
+
+navigator.clipboard.writeText(text);
+
+alert("Copied successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
